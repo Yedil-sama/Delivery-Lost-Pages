@@ -1,14 +1,15 @@
 ﻿using DeliveryLostPages.Core.Audio;
 using DeliveryLostPages.Core.Input;
 using DeliveryLostPages.Core.Update;
+using DeliveryLostPages.Game.Player;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace DeliveryLostPages.Core
 {
-	public sealed class GameEntryPoint : MonoBehaviour
+	public sealed class EntryPoint : MonoBehaviour
 	{
-		//[SerializeField] private PlayerInstaller playerInstaller;
+		[SerializeField] private PlayerInstaller playerInstaller;
 
 		private readonly List<IService> _services = new List<IService>();
 
@@ -21,20 +22,24 @@ namespace DeliveryLostPages.Core
 			AddServices();
 			InitializeServices();
 
-			//playerInstaller.Install();
+			playerInstaller.Install();
 		}
 
 		private void AddServices()
 		{
-			_services.Add(new UpdateService());
-			_services.Add(new AudioService());
-			_services.Add(CreateInputService());
+			UpdateService updateService = new UpdateService();
+			AudioService audioService = new AudioService();
+			IInputService inputService = CreateInputService();
 
-			foreach (IService service in _services)
-			{
-				ServiceLocator.Register(service);
-			}
+			_services.Add(updateService);
+			_services.Add(audioService);
+			_services.Add(inputService);
+
+			ServiceLocator.Register(updateService);
+			ServiceLocator.Register(audioService);
+			ServiceLocator.Register<IInputService>(inputService);
 		}
+
 
 		private void InitializeServices()
 		{

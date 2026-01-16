@@ -1,4 +1,7 @@
-﻿namespace DeliveryLostPages.Core.Audio
+﻿using DeliveryLostPages.Core.Audio.Music;
+using DeliveryLostPages.Core.Audio.Sound;
+
+namespace DeliveryLostPages.Core.Audio
 {
 	public sealed class AudioService : IService
 	{

@@ -1,10 +1,12 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace DeliveryLostPages.Core.Audio
+namespace DeliveryLostPages.Core.Audio.Music
 {
 	public sealed class MusicAudioService : IService
 	{
+		private const string MUSIC_AUDIO_SOURCE_NAME = "[MusicAudioSource]";
+
 		private readonly Dictionary<string, AudioMaterial> _musicMaterials = new();
 		private readonly List<AudioMaterial> _playlist = new();
 		private AudioSource _audioSource;
@@ -12,7 +14,7 @@ namespace DeliveryLostPages.Core.Audio
 
 		public void Initialize()
 		{
-			GameObject audioObject = new GameObject("MusicAudioSource");
+			GameObject audioObject = new GameObject(MUSIC_AUDIO_SOURCE_NAME);
 			Object.DontDestroyOnLoad(audioObject);
 
 			_audioSource = audioObject.AddComponent<AudioSource>();

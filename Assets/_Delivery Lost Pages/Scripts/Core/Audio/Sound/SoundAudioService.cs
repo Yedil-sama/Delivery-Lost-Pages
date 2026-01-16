@@ -1,11 +1,12 @@
-﻿using DeliveryLostPages.Core.Audio.Sound;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace DeliveryLostPages.Core.Audio
+namespace DeliveryLostPages.Core.Audio.Sound
 {
 	public sealed class SoundAudioService : IService
 	{
+		private const string SOUND_AUDIO_SERVICE_NAME = "[SoundAudioService]";
+
 		private readonly Dictionary<string, SoundAudioMaterial> _materials = new();
 		private SoundAudioFactory _factory;
 		private SoundAudioPool _pool;
@@ -13,7 +14,7 @@ namespace DeliveryLostPages.Core.Audio
 
 		public void Initialize()
 		{
-			GameObject parent = new GameObject("SoundAudioPool");
+			GameObject parent = new GameObject(SOUND_AUDIO_SERVICE_NAME);
 			Object.DontDestroyOnLoad(parent);
 			_audioParent = parent.transform;
 
@@ -23,6 +24,11 @@ namespace DeliveryLostPages.Core.Audio
 
 		public void Dispose()
 		{
+			if (_audioParent == null)
+			{
+				return;
+			}
+
 			foreach (Transform child in _audioParent)
 			{
 				Object.Destroy(child.gameObject);

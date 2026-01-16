@@ -14,14 +14,31 @@ namespace DeliveryLostPages.Core
 			_isInitialized = true;
 		}
 
-		public static void Register<T>(T service) where T : class, IService
+		public static void Register(IService service)
 		{
 			if (!_isInitialized)
 			{
 				throw new InvalidOperationException("ServiceLocator is not initialized.");
 			}
 
-			Type type = typeof(T);
+			Type type = service.GetType();
+
+			if (Services.ContainsKey(type))
+			{
+				throw new InvalidOperationException($"Service already registered: {type.Name}");
+			}
+
+			Services.Add(type, service);
+		}
+
+		public static void Register<TInterface>(TInterface service) where TInterface : class, IService
+		{
+			if (!_isInitialized)
+			{
+				throw new InvalidOperationException("ServiceLocator is not initialized.");
+			}
+
+			Type type = typeof(TInterface);
 
 			if (Services.ContainsKey(type))
 			{
