@@ -9,7 +9,7 @@ namespace DeliveryLostPages.Core
 {
 	public sealed class EntryPoint : MonoBehaviour
 	{
-		[SerializeField] private PlayerInstaller playerInstaller;
+		[SerializeField] private PlayerInstaller _playerInstaller;
 
 		private readonly List<IService> _services = new List<IService>();
 
@@ -22,7 +22,7 @@ namespace DeliveryLostPages.Core
 			AddServices();
 			InitializeServices();
 
-			playerInstaller.Install();
+			_playerInstaller.Install();
 		}
 
 		private void AddServices()
@@ -30,16 +30,18 @@ namespace DeliveryLostPages.Core
 			UpdateService updateService = new UpdateService();
 			AudioService audioService = new AudioService();
 			IInputService inputService = CreateInputService();
+			CameraService cameraService = new CameraService();
 
 			_services.Add(updateService);
 			_services.Add(audioService);
 			_services.Add(inputService);
+			_services.Add(cameraService);
 
 			ServiceLocator.Register(updateService);
 			ServiceLocator.Register(audioService);
-			ServiceLocator.Register<IInputService>(inputService);
+			ServiceLocator.Register(inputService);
+			ServiceLocator.Register(cameraService);
 		}
-
 
 		private void InitializeServices()
 		{

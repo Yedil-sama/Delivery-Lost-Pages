@@ -5,12 +5,12 @@ namespace DeliveryLostPages.Core
 {
 	public static class ServiceLocator
 	{
-		private static readonly Dictionary<Type, IService> Services = new Dictionary<Type, IService>();
+		private static readonly Dictionary<Type, IService> _services = new Dictionary<Type, IService>();
 		private static bool _isInitialized;
 
 		public static void Initialize()
 		{
-			Services.Clear();
+			_services.Clear();
 			_isInitialized = true;
 		}
 
@@ -23,12 +23,12 @@ namespace DeliveryLostPages.Core
 
 			Type type = service.GetType();
 
-			if (Services.ContainsKey(type))
+			if (_services.ContainsKey(type))
 			{
 				throw new InvalidOperationException($"Service already registered: {type.Name}");
 			}
 
-			Services.Add(type, service);
+			_services.Add(type, service);
 		}
 
 		public static void Register<TInterface>(TInterface service) where TInterface : class, IService
@@ -40,19 +40,19 @@ namespace DeliveryLostPages.Core
 
 			Type type = typeof(TInterface);
 
-			if (Services.ContainsKey(type))
+			if (_services.ContainsKey(type))
 			{
 				throw new InvalidOperationException($"Service already registered: {type.Name}");
 			}
 
-			Services.Add(type, service);
+			_services.Add(type, service);
 		}
 
 		public static T Get<T>() where T : class, IService
 		{
 			Type type = typeof(T);
 
-			if (!Services.TryGetValue(type, out IService service))
+			if (!_services.TryGetValue(type, out IService service))
 			{
 				throw new InvalidOperationException($"Service not registered: {type.Name}");
 			}
@@ -62,12 +62,12 @@ namespace DeliveryLostPages.Core
 
 		public static void Dispose()
 		{
-			foreach (IService service in Services.Values)
+			foreach (IService service in _services.Values)
 			{
 				service.Dispose();
 			}
 
-			Services.Clear();
+			_services.Clear();
 			_isInitialized = false;
 		}
 	}

@@ -25,12 +25,18 @@ namespace DeliveryLostPages.Game.Player
 
 			_playerInstance = Instantiate(_playerPrefab, _playerSpawnTransform.position, _playerSpawnTransform.rotation);
 
-			_movement = new PlayerMovement(_playerInstance.Rigidbody, _forwardSpeed, _horizontalForce, _trackWidth);
+			_movement = new PlayerMovement(_playerInstance.Rigidbody, _playerInstance.Model.transform, _forwardSpeed, _horizontalForce, _trackWidth);
 
 			_controller = new PlayerController(inputService, _movement);
 
 			_updateService.Register(_movement);
 			_updateService.Register(_controller);
+
+			CameraService cameraService = ServiceLocator.Get<CameraService>();
+			cameraService.SetTarget(_playerInstance.Model.transform);
+
+			PlayerService playerService = new PlayerService(_playerInstance, _controller, _movement);
+			ServiceLocator.Register(playerService);
 		}
 
 		private void OnDestroy()
